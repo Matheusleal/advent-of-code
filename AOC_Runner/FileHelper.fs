@@ -3,4 +3,10 @@ namespace AOC_Runner
 open System.IO
 
 module FileHelper =
-    let loadInput (fileName: string) = File.ReadAllText $"Inputs\{fileName}.txt"
+    let private formatPath fileName = $"Inputs\{fileName}.txt"
+
+    let loadInputText (fileName: string) = 
+        File.ReadAllText (formatPath fileName)
+
+    let loadInputTextAsList (fileName: string) = 
+        File.ReadAllLines (formatPath fileName)
