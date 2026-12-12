@@ -1,0 +1,7 @@
+<Solution>
+  <Folder Name="/2015/">
+    <Project Path="2015/AOC2015.Tests/AOC2015.Tests.fsproj" Id="fb81d66e-9658-4110-8c7b-71b53e489c81" />
+    <Project Path="2015/AOC2015/AOC2015.fsproj" Id="912d02a8-38e8-4bac-80e9-07a87324ad46" />
+  </Folder>
+  <Project Path="AOC_Runner/AOC_Runner.fsproj" Id="f02ee3dc-162d-435d-b299-c3c28167f20d" />
+</Solution>
