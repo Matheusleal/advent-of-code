@@ -1,6 +1,5 @@
-﻿module AOC2015Tests
+﻿namespace AOC2015Tests
 
-open System
 open Xunit
 
 open AOC2015
