@@ -8,6 +8,16 @@
   <ItemGroup>
     <Content Include="Inputs\*.txt" />
     <Compile Include="Day1.fs" />
+    <Compile Include="Day2.fs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <Content Update="Inputs\day1.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
+    <Content Update="Inputs\day2.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </Content>
   </ItemGroup>
 
 </Project>
