@@ -4,6 +4,9 @@ open AOC2015
 
 let day1Input = FileHelper.loadInputText "day1"
 let day2Input = FileHelper.loadInputTextAsList "day2"
+let day3Input = FileHelper.loadInputText "day3"
+
+printfn "Running https://adventofcode.com/<year>"
 
 day1Input
 |> Day1.part1
@@ -21,3 +24,11 @@ day2Input
 day2Input
 |> Day2.part2
 |> fun (ribbon, bow) -> printfn $"Day 2, Part 1 = (ribbon = {ribbon}; bow = {bow}; total = {ribbon + bow})"
+
+day3Input
+|> Day3.part1
+|> fun x -> printfn $"Day 3, Part 1 = {x}"
+
+day3Input
+|> Day3.part2
+|> fun x -> printfn $"Day 3, Part 2 = {x}"

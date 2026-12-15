@@ -1,9 +1,10 @@
 namespace AOC_Runner
 
+open System
 open System.IO
 
 module FileHelper =
-    let private formatPath fileName = $"Inputs\{fileName}.txt"
+    let private formatPath fileName = $"{AppContext.BaseDirectory}\Inputs\{fileName}.txt"
 
     let loadInputText (fileName: string) = 
         File.ReadAllText (formatPath fileName)
