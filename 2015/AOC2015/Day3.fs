@@ -2,8 +2,11 @@ namespace AOC2015
 
 module Day3 =
 
-    let join (p:Map<'a,'b>) (q:Map<'a,'b>) = 
-        Map(Seq.concat [ (Map.toSeq p) ; (Map.toSeq q) ])
+    let private join map1 map2 = 
+        Map.fold (
+            fun acc key value -> 
+                Map.add key value acc
+             ) map1 map2
 
     let private goTo ((x,y), (map: Map<(int*int), int>)) (direction: char) =
         
@@ -38,29 +41,18 @@ module Day3 =
 
     let part2 (input: string) =
         
-        let rec createRoutes (
-            isRobot: bool, 
-            routeSanta: char list, 
-            routeRobot: char list)
-            (direction: char list) =
-                if direction.Length = 0 
-                then isRobot, routeSanta, routeRobot
-                else
-                    match isRobot with
-                    | true -> createRoutes (false, routeSanta, routeRobot @ [direction.Head]) direction.Tail
-                    | false -> createRoutes (true, routeSanta @ [direction.Head], routeRobot) direction.Tail
+        let rec createRoutes (isRobot, routeSanta, routeRobot) (direction: char array) =
+            match isRobot, direction with
+            | _, d when d.Length = 0 -> isRobot, routeSanta, routeRobot
+            | true, _ -> createRoutes ( false, routeSanta, Array.append routeRobot [|direction[0]|] ) direction[1..]
+            | false, _ -> createRoutes ( true, Array.append routeSanta [|direction[0]|], routeRobot ) direction[1..]
 
 
         input.ToCharArray ()
-        |> Array.toList
-        |> createRoutes (false, [],[])
+        |> createRoutes ( false, [||],[||] )
         |> fun (_ , santa, robot) -> 
             let santaTotal = santa |> Seq.fold goTo ((0,0), Map.ofList [((0,0), 1)]) |> snd;
             let robotTotal = robot |> Seq.fold goTo ((0,0), Map.ofList [((0,0), 1)]) |> snd;
 
             join santaTotal robotTotal
-            |> _.Count
-
-            
-            
-        
+            |> Map.count
