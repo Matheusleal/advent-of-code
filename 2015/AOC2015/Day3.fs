@@ -2,57 +2,38 @@ namespace AOC2015
 
 module Day3 =
 
-    let private join map1 map2 = 
-        Map.fold (
-            fun acc key value -> 
-                Map.add key value acc
-             ) map1 map2
+    let private move (x,y) direction = 
+       match direction with
+       | '<' -> x-1 , y  
+       | '^' -> x   , y+1
+       | '>' -> x+1 , y  
+       | 'v' -> x   , y-1
+       | _ -> failwith "Invalid direction"
 
-    let private goTo ((x,y), (map: Map<(int*int), int>)) (direction: char) =
-        
-        let updateMap (x,y) (map: Map<(int*int), int>) =
+    let private visit (position, visited) direction =
+        let nextPosition = move position direction
 
-             let giftsToAdd = 
-                map.TryFind (x,y)
-                |> function
-                   | Some v -> v + 1
-                   | None -> 1
-         
-             map.Add((x,y), giftsToAdd)
-        
-        let newPosition = 
-           match direction with
-           | '<' -> (x-1 , y  )
-           | '^' -> (x   , y+1)
-           | '>' -> (x+1 , y  )
-           | 'v' -> (x   , y-1)
-           | _ -> failwith "Invalid direction"
-        
-        let map = updateMap newPosition map
-
-        newPosition,map
+        nextPosition, Set.add nextPosition visited
     
-    let part1 (input: string) : int =
-        
+    let part1 (input: string) = 
         input.ToCharArray ()
-        |> Seq.fold goTo ((0,0), Map.ofList [((0,0), 1)])
+        |> Array.fold visit ((0,0), Set.singleton (0,0))
         |> snd
-        |> Map.count
+        |> Set.count
 
     let part2 (input: string) =
+
+        let distribute (santa, robot, santaTurn, visited) direction =
+            if santaTurn 
+            then
+                let nextPosition = move santa direction
+
+                nextPosition, robot, false, Set.add nextPosition visited
+            else
+                let nextPosition = move robot direction
+
+                santa, nextPosition, true, Set.add nextPosition visited
         
-        let rec createRoutes (isRobot, routeSanta, routeRobot) (direction: char array) =
-            match isRobot, direction with
-            | _, d when d.Length = 0 -> isRobot, routeSanta, routeRobot
-            | true, _ -> createRoutes ( false, routeSanta, Array.append routeRobot [|direction[0]|] ) direction[1..]
-            | false, _ -> createRoutes ( true, Array.append routeSanta [|direction[0]|], routeRobot ) direction[1..]
-
-
         input.ToCharArray ()
-        |> createRoutes ( false, [||],[||] )
-        |> fun (_ , santa, robot) -> 
-            let santaTotal = santa |> Seq.fold goTo ((0,0), Map.ofList [((0,0), 1)]) |> snd;
-            let robotTotal = robot |> Seq.fold goTo ((0,0), Map.ofList [((0,0), 1)]) |> snd;
-
-            join santaTotal robotTotal
-            |> Map.count
+        |> Array.fold distribute ((0,0), (0,0), true, Set.singleton (0,0))
+        |> fun (_,_,_, visited) -> Set.count visited
